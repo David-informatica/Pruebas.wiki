@@ -1,5 +1,3 @@
-## Hipotesis 2🚩
-
 ### Tarjeta GOLD📀
 
 Para llevar a cabo el prepocesado de los [datos](https://github.com/felipe123456777/Mineria-de-datos-Sistemas-Multiagentes/blob/main/Mineria-de-datos/Preprocesado_de_datos/%5BGOLD%5DLayer/Hipotesis_2/%5BGOLD%5DHIPOTESIS_2.csv) se tienen en cuenta los aquellos que son necesarios para abordar la hipótesis.
