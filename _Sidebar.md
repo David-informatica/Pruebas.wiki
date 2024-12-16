@@ -1,4 +1,3 @@
 # **Home**
-***
+
 # **Gestion de configuracion**
-***
