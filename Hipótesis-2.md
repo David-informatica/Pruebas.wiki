@@ -1,3 +1,35 @@
+## Hipotesis 2🚩
+
+### Tarjeta GOLD📀
+
+Para llevar a cabo el prepocesado de los [datos](https://github.com/felipe123456777/Mineria-de-datos-Sistemas-Multiagentes/blob/main/Mineria-de-datos/Preprocesado_de_datos/%5BGOLD%5DLayer/Hipotesis_2/%5BGOLD%5DHIPOTESIS_2.csv) se tienen en cuenta los aquellos que son necesarios para abordar la hipótesis.
+Estos datos se procesan utilizando los siguientes métodos:
+> Se dropean los datasets necesarios y después se unen las diferentes partes de los datasets que nos seran utiles a la hora de comprobar la hipótesis.
+
+```python
+collision_accidents = collision_accidents.drop( ["Local Authority Code", "road_name", "year"], axis=1)
+hipotesis2_dataset = pd.merge(
+    casualties_accidents,
+    vehicle_accidents,
+    on=["vehicle_reference", "accident_index"],
+    how="inner"
+)
+hipotesis2_dataset = pd.merge(
+    hipotesis2_dataset, 
+    collision_accidents, 
+    on = ["accident_index"], 
+    how="inner"
+)
+```
+
+> Después se discretiza la variable age_of_vehicle para poder usarla de manera correcta posteriormente.
+
+```python
+# bins = [0, 5, 10, 30, 122]
+# labels = [0, 1, 2, 3]
+# hipotesis2_dataset['age_of_vehicle'] = pd.cut(hipotesis2_dataset['age_of_vehicle'], bins=bins, labels=labels, right=True)
+```
+
 > [!IMPORTANT]
 > El objetivo de este análisis es evaluar si, en los accidentes ocurridos en el Reino Unido, la gravedad tiende a aumentar bajo ciertas condiciones específicas:
 > - **Antigüedad elevada del vehículo involucrado.**
