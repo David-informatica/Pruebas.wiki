@@ -1,3 +1,41 @@
+### Tarjeta GOLD📀
+
+Para llevar a cabo el prepocesado de los [datos](https://github.com/felipe123456777/Mineria-de-datos-Sistemas-Multiagentes/blob/main/Mineria-de-datos/Preprocesado_de_datos/%5BGOLD%5DLayer/Hipotesis_3/%5BGOLD%5DHIPOTESIS_3.csv) se tienen en cuenta los aquellos que son necesarios para abordar la hipótesis.
+Estos datos se procesan utilizando los siguientes métodos:
+> Se extraen las diferentes partes de los datasets que nos seran utiles a la hora de tratar la hipótesis.
+
+```python
+hipotesis3_dataset = pd.merge(collision_accidents, pollution_emissions, on=['year', 'Local Authority Code'], how='inner')
+hipotesis3_dataset = hipotesis3_dataset.drop(["road_surface_conditions", "road_name"], axis=1)
+hipotesis3_dataset["accident_count"] = hipotesis3_dataset.groupby(["Local Authority Code", "year"])["CO2 emissions"].transform("count")
+```
+
+> Después se eliminan los posibles registros duplicados teniendo en cuenta las columnas de local authority, code y year. Despues se obtiene la tasa de accidentes por cada 100 habitantes teniendo en cuenta la población censada de la zona a tratar.
+
+```python
+hipotesis3_dataset = hipotesis3_dataset.drop_duplicates(subset=["year", "Local Authority Code"])
+hipotesis3_dataset["accident_rate_per_100k"] = round(hipotesis3_dataset["accident_count"] / hipotesis3_dataset["Population (thousands)"] * 100, 3)
+hipotesis3_dataset["CO2 emissions"] = round(hipotesis3_dataset["CO2 emissions"], 3)
+```
+> Por último se extrae toda la información y se prepara para evaluar dicha hipótesis.
+
+```python
+hipotesis3_dataset = hipotesis3_dataset.drop(["accident_index"], axis=1)
+final_hipotesis3_dataset = hipotesis3_dataset.pivot(
+    index="Local Authority", 
+    columns="year", 
+    values=["CO2 emissions", "accident_rate_per_100k"]
+)
+final_hipotesis3_dataset.rename(columns={
+    "CO2 emissions": "CO2_emissions"
+}, inplace=True)
+
+final_hipotesis3_dataset.columns = [
+    f"{metric}_{year}" for metric, year in final_hipotesis3_dataset.columns
+]
+final_hipotesis3_dataset.reset_index(inplace=True)
+```
+
 > [!IMPORTANT]
 > Para esta hipótesis, se verificará si los municipios cuyas emisiones de CO₂ en kilotoneladas son mayores tienen una mayor tasa de accidentes de tráfico por cada 100,000 habitantes.
 
