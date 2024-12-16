@@ -1,33 +1,19 @@
-## Hipotesis 1🚩
-
 ### Tarjeta GOLD📀
 
-Para llevar a cabo el prepocesado de los [datos](https://github.com/felipe123456777/Mineria-de-datos-Sistemas-Multiagentes/blob/main/Mineria-de-datos/Preprocesado_de_datos/%5BGOLD%5DLayer/Hipotesis_1/%5BGOLD%5DHIPOTESIS_1.csv) se tienen en cuenta los aquellos que son necesarios para abordar la hipótesis.
+Para llevar a cabo el prepocesado de los [datos](https://github.com/felipe123456777/Mineria-de-datos-Sistemas-Multiagentes/blob/main/Mineria-de-datos/Preprocesado_de_datos/%5BGOLD%5DLayer/Hipotesis_4/%5BGOLD%5DHIPOTESIS_4.csv) se tienen en cuenta los aquellos que son necesarios para abordar la hipótesis.
 Estos datos se procesan utilizando los siguientes métodos:
-> Se unen las diferentes partes de los datasets que nos seran utiles a la hora de comprobar la hipótesis.
+> Se extraen las diferentes partes de los datasets que nos seran utiles a la hora de tratar la hipótesis y se añade una nueva columna que nos permitirá contar los accidentes por carretera y por año.
 
 ```python
-hipotesis1_dataset = pd.merge(death_rate_dataset, pib_dataset, on=['Countries', 'Year'], how='inner')
-hipotesis1_dataset['Countries'] = hipotesis1_dataset['Countries'].replace({"United Kingdom of Great Britain and Northern Ireland": "UK"}) 
-hipotesis1_dataset['Countries'] = hipotesis1_dataset['Countries'].replace({"United States of America": "USA"})
+hipotesis4_dataset = pd.merge(collision_accidents_information, traffic_density, on=["year", "road_name", "Local Authority Code"], how="inner")
+hipotesis4_dataset["accident_count"] = hipotesis4_dataset.groupby(["year", "road_name","Local Authority Code"]).transform("count")
+hipotesis4_dataset = hipotesis4_dataset.drop_duplicates(subset=["year", "Local Authority Code", "road_name"])
 ```
 
-> Después se reestructuran las columnas y se preparan los datos extraidos para que puedan ser utilizados en la resolución.
+> Después de añadir los accidentes del año anterior y reordenar las columnas resultantes, se eliminan tanto los valores de las carreteras que no tuvieron acciedentes el año anterior (son valores nulos), y también se elimina el año 2023 (por decisión del grupo).
 
 ```python
-final_hipotesis1_dataset = hipotesis1_dataset.pivot(
-    index="Countries",
-    columns="Year", 
-    values=["Estimated road traffic death rate for both sexes (per 100 000 population)","GDP per capita (USD)"]
-)
-final_hipotesis1_dataset.rename(columns={
-       "Estimated road traffic death rate for both sexes (per 100 000 population)": "death_rate",
-       "GDP per capita (USD)": "GDP_per_capita"
-}, inplace=True)
-
-final_hipotesis1_dataset.columns = [
-    f"{metric}_{year}" for metric, year in final_hipotesis1_dataset.columns
-]
-final_hipotesis1_dataset.reset_index(inplace=True)
-final_hipotesis1_dataset.to_csv("[GOLD]HIPOTESIS_1.csv", index=False)
+final_hipotisis4_dataset = final_hipotisis4_dataset.dropna(subset=['accident_count_last_year'])
+final_hipotisis4_dataset["accident_count_last_year"] = final_hipotisis4_dataset[ "accident_count_last_year"].astype(int)
+final_hipotisis4_dataset = final_hipotisis4_dataset[final_hipotisis4_dataset['year'] != 2023]
 ```
