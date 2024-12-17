@@ -27,7 +27,7 @@ hipotesis2_dataset = pd.merge(
 # labels = [0, 1, 2, 3]
 # hipotesis2_dataset['age_of_vehicle'] = pd.cut(hipotesis2_dataset['age_of_vehicle'], bins=bins, labels=labels, right=True)
 ```
-
+***
 > [!IMPORTANT]
 > El objetivo de este análisis es evaluar si, en los accidentes ocurridos en el Reino Unido, la gravedad tiende a aumentar bajo ciertas condiciones específicas:
 > - **Antigüedad elevada del vehículo involucrado.**
@@ -61,7 +61,7 @@ sns.barplot(x="Tipo_vehículo", y="Gravedad", data=df)
 plt.title("Gravedad de accidentes según el tipo de vehículo")
 plt.show()
 ```
-#### Clustering de datos
+### Clustering de datos
 > Se utiliza el algoritmo K-Modes para realizar agrupamientos en función de las características mencionadas, como el tipo de vehículo, las condiciones de la carretera y la antigüedad del vehículo.
 ```python
 from kmodes.kmodes import KModes
@@ -71,7 +71,7 @@ clusters = km.fit_predict(df[["Antigüedad_vehículo", "Condiciones_carretera", 
 df["Cluster"] = clusters
 ```
 
-#### Conclusiones preliminares
+### Conclusiones preliminares
 Los análisis muestran que:
 - Antigüedad del vehículo: Los vehículos más antiguos tienden a estar involucrados en accidentes más graves.
 - Condiciones de la carretera: Las carreteras en mal estado contribuyen significativamente a la gravedad de los accidentes.
