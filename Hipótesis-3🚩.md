@@ -35,7 +35,7 @@ final_hipotesis3_dataset.columns = [
 ]
 final_hipotesis3_dataset.reset_index(inplace=True)
 ```
-
+***
 > [!IMPORTANT]
 > Para esta hipótesis, se verificará si los municipios cuyas emisiones de CO₂ en kilotoneladas son mayores tienen una mayor tasa de accidentes de tráfico por cada 100,000 habitantes.
 
@@ -77,7 +77,7 @@ plt.show()
 > [!NOTE]
 > Municipios como Leeds, Birmingham y City of London destacan en emisiones o tasas de accidentes.
 
-#### Clustering de datos
+### Clustering de datos
 > Se aplicaron varios métodos de clustering: jerárquico, K-Means y DBSCAN, utilizando métricas como el coeficiente de Silhouette para evaluar la calidad de los grupos.
 ##### Clustering jerárquico
 ```python
@@ -105,7 +105,7 @@ y_dbscan = dbscan.fit_predict(datanormal_CO2)
 > - Emisiones de CO₂: coeficiente de Silhouette = 0.847
 > - Tasa de accidentes: coeficiente de Silhouette = 0.951
 
-#### Conclusiones preliminares
+### Conclusiones preliminares
 Los resultados de los métodos jerárquico, K-Means y DBSCAN coinciden en identificar clústeres distintos para emisiones y tasas de accidentes, indicando que:
 - Los distritos con mayores emisiones (como Birmingham) no coinciden con los de mayor tasa de accidentes (como City of London).
 Por lo tanto, la hipótesis se rechaza.
