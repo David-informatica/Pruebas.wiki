@@ -29,7 +29,7 @@ final_hipotesis1_dataset.columns = [
 final_hipotesis1_dataset.reset_index(inplace=True)
 final_hipotesis1_dataset.to_csv("[GOLD]HIPOTESIS_1.csv", index=False)
 ```
-
+***
 > [!IMPORTANT]
 > En primer lugar, para esta hipótesis, se llevará a cabo la comprobación de la relación entre la tasa de mortalidad por cada 100,000 habitantes en accidentes de tráfico y un factor económico: el PIB per cápita. 
 
@@ -71,7 +71,7 @@ kmeans = KMeans(n_clusters=3)
 kmeans.fit(pca_data)
 data["Cluster"] = kmeans.labels_
 ```
-#### Conclusiones preliminares
+### Conclusiones preliminares
 Los análisis muestran que:
 
 - Existe una relación inversa entre el PIB per cápita y la tasa de mortalidad en accidentes de tráfico, siendo más fuerte en países de Europa.
